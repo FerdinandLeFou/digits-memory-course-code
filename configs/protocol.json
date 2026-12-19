@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "locked_before_training": "2026-10-26",
+  "question": "Under a fixed exemplar budget, how do replay capacity and selection policy affect class-incremental handwritten digit learning?",
+  "dataset": "UCI Optical Recognition of Handwritten Digits, official writer-independent train/test split",
+  "validation_fraction": 0.2,
+  "split_seed": 2026,
+  "hidden": [64, 32],
+  "epochs_per_task": 20,
+  "current_batch": 32,
+  "replay_batch": 32,
+  "learning_rate": 0.001,
+  "seeds": [0, 1, 2, 3, 4],
+  "orders": {"forward": [0, 1, 2, 3, 4], "reverse": [4, 3, 2, 1, 0], "permuted": [3, 1, 4, 0, 2]},
+  "main_methods": ["finetune", "repeat_current", "fifo_100", "reservoir_20", "reservoir_100", "reservoir_500", "balanced_100", "joint"],
+  "robustness_methods": ["repeat_current", "reservoir_100", "balanced_100"],
+  "primary": "Final all-ten-class test accuracy, mean and sample SD across five paired seeds; primary comparison reservoir_100 versus repeat_current",
+  "secondary": "Average forgetting over first four tasks; final old/new accuracy; seen-task learning curve; replay counts, bytes and time",
+  "rules": [
+    "Fixed ten-class output head; no task identity or class mask at inference.",
+    "Only the official training file is split; test data never enter optimizer or memory.",
+    "No hyperparameter search or test-dependent early stopping. All specified runs are retained.",
+    "Each task may be revisited for 20 epochs; this is multi-epoch class-incremental learning, not single-pass online learning.",
+    "Memory is updated once at each task boundary after training, from unique current-task samples.",
+    "All methods share initialization and current-data order per seed/order; replay has an independent RNG.",
+    "repeat_current duplicates the current mini-batch, matching replay batch size and update count without historical information.",
+    "joint is an offline reference with access to all training classes from the outset and equal optimizer update count, not a formal upper bound.",
+    "Byte counts cover uint8 image pixels and labels; model, optimizer, sample IDs and Python overhead are separately disclosed.",
+    "Secondary orders are sensitivity analyses; they are not extra independent seeds for the primary comparison."
+  ]
+}

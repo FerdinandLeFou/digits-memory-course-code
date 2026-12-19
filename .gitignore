@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.deps/
+.uv-cache/
+tmp/
+data/optdigits.*
+data/manifest.json
+results/
+output/
+*.zip
